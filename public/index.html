@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JanMarg — Spatial Civic Grievance Triage &amp; SLA Dispatch</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-code">JANMARG</span>
+      <span class="brand-sub">UP Municipal Spatial Triage &amp; SLA Dispatch Engine</span>
+    </div>
+    <div class="topbar-controls">
+      <label class="select-wrap">
+        <span>City</span>
+        <select id="cityFilter">
+          <option value="ALL">All Cities (UP)</option>
+          <option value="Kanpur">Kanpur</option>
+          <option value="Lucknow">Lucknow</option>
+          <option value="Varanasi">Varanasi</option>
+        </select>
+      </label>
+      <label class="select-wrap">
+        <span>Status</span>
+        <select id="statusFilter">
+          <option value="ALL">All States</option>
+          <option value="OPEN">Open</option>
+          <option value="DISPATCHED">Dispatched</option>
+          <option value="IN_PROGRESS">In Progress</option>
+          <option value="RESOLVED">Resolved</option>
+        </select>
+      </label>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="kpi-strip" id="kpiStrip"></section>
+
+    <section class="workspace-grid">
+      <div class="left-col">
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <h2>Spatial Ward Grid</h2>
+              <p class="muted">Click any ward node to prefill coordinates for a citizen report.</p>
+            </div>
+            <span class="mono-badge" id="mapSummary">10 Wards Active</span>
+          </div>
+          <svg id="wardMap" viewBox="0 0 640 320" class="ward-map"></svg>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <h2>Log Citizen Infrastructure Report</h2>
+              <p class="muted">Auto-routes to nearest ward and deduplicates within 250m radius.</p>
+            </div>
+          </div>
+          <form id="reportForm" class="report-form">
+            <label>
+              <span>Issue Summary</span>
+              <input type="text" id="issueTitle" required placeholder="e.g., Water main leak near Swaroop Nagar gate" />
+            </label>
+            <div class="form-row">
+              <label>
+                <span>Category</span>
+                <select id="issueCategory">
+                  <option value="water_main_break">Water Main Break (6h SLA)</option>
+                  <option value="electrical_hazard">Electrical Hazard (4h SLA)</option>
+                  <option value="drainage_overflow">Drainage Overflow (12h SLA)</option>
+                  <option value="solid_waste">Solid Waste Backlog (12h SLA)</option>
+                  <option value="streetlight_outage">Streetlight Outage (24h SLA)</option>
+                  <option value="road_pothole">Arterial Pothole (48h SLA)</option>
+                </select>
+              </label>
+              <label>
+                <span>City</span>
+                <select id="issueCity">
+                  <option value="Kanpur">Kanpur</option>
+                  <option value="Lucknow">Lucknow</option>
+                  <option value="Varanasi">Varanasi</option>
+                </select>
+              </label>
+            </div>
+            <div class="form-row">
+              <label>
+                <span>Latitude</span>
+                <input type="number" step="0.0001" id="issueLat" value="26.4815" required />
+              </label>
+              <label>
+                <span>Longitude</span>
+                <input type="number" step="0.0001" id="issueLng" value="80.3148" required />
+              </label>
+            </div>
+            <button type="submit" class="btn-primary">Submit &amp; Route Ticket</button>
+            <div id="formFeedback" class="feedback" hidden></div>
+          </form>
+        </div>
+      </div>
+
+      <div class="right-col">
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <h2>Ward Engineer Dispatch Queue</h2>
+              <p class="muted">Sorted deterministically by Priority Score (Severity × Zone × Cluster).</p>
+            </div>
+            <span class="mono-badge" id="queueCount">0 Tickets</span>
+          </div>
+          <div id="ticketList" class="ticket-list"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+{
+  "name": "janmarg",
+  "version": "1.0.0",
+  "description": "Deterministic Spatial Grievance Triage & SLA Dispatch Engine for Uttar Pradesh Municipal Corporations",
+  "main": "server/index.js",
+  "scripts": {
+    "start": "node server/index.js",
+    "test": "node --test tests/spatial.test.js"
+  },
+  "keywords": ["civic-tech", "spatial", "uttar-pradesh", "sla", "grievance-triage"],
+  "license": "MIT"
+}
